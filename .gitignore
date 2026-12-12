@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+build/
+cmake-build-*/
+.idea/workspace.xml
+_scratch/
