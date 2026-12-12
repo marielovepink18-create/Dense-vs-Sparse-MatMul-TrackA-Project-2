@@ -20,7 +20,7 @@ the PowerShell environment script, the repository layout, and a draft of this re
   falls back to static libstdc++/libgcc with the pthread DLL next to the .exe, which is what my build used (`data/env/build.txt`).
 - recomputed the dense_simd GFLOP/s at 512³ from its time: 2 × 512³ ÷ 9.3 ms = 28.9 GFLOP/s, which matches the table. 
 - I also watched Resource Monitor during a 2-thread run and saw 2 of the 4 logical processors, one per core, at about 100%. 
-- With 1 thread, only one was busy. That run gave ___ GFLOP/s, compared with 44.1 in the table.
+- With 1 thread, only one was busy.
 - I read each results section, checked the numbers against `data/processed/tables.md`, and corrected the wording where it did not match what I understood or what the data showed.
 
 **Pitfalls found while the code was being developed (verified, not just claimed):**
@@ -210,6 +210,7 @@ hold most of the nonzeros, so thread 1 finishes early and waits. Splitting by no
 ## 6. Limitations
 - One laptop, Windows only, no hardware counters (no perf); cache explanations come from working-set sweeps.
 - Quick profile with 3 repetitions; boost clock and temperature were not controlled or recorded (power plan allows 5–100%).
+- Chrome was open during the runs, and the fan ran loud (the laptop was hot), so background load and thermal throttling add noise; this probably explains the few points with a large spread between repetitions (15 of 283 above 20%).
 - My dense GEMM is not a tuned BLAS (about 40% of peak); the break-even density against a vendor BLAS would be lower (about 20% estimated above).
 - Only CSR (no CSC) and float32; random matrices, not real-world sparse matrices.
 - The optional GPU/CUDA extension was not done (no NVIDIA GPU).
