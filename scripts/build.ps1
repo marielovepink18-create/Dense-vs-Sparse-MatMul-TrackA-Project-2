@@ -44,9 +44,13 @@ $auto   = @("-O3") + $common
 
 $flagsMain = ($main -join " ")
 $flagsAuto = ($auto -join " ")
-& $Gxx @main "-DBUILD_FLAGS=`"$flagsMain`"" src\spmm_bench.cpp -o build\spmm_bench.exe
+# The flags string is passed to the program through a tiny generated header (PowerShell mangles quotes inside -D"...").
+$root = (Get-Location).Path
+[IO.File]::WriteAllText("$root\build\flags_main.h", "#define BUILD_FLAGS `"$flagsMain`"`n")
+[IO.File]::WriteAllText("$root\build\flags_autovec.h", "#define BUILD_FLAGS `"$flagsAuto`"`n")
+& $Gxx @main -include build/flags_main.h src\spmm_bench.cpp -o build\spmm_bench.exe
 if ($LASTEXITCODE -ne 0) { Write-Error "build failed"; exit 1 }
-& $Gxx @auto "-DBUILD_FLAGS=`"$flagsAuto`"" src\spmm_bench.cpp -o build\spmm_bench_autovec.exe
+& $Gxx @auto -include build/flags_autovec.h src\spmm_bench.cpp -o build\spmm_bench_autovec.exe
 if ($LASTEXITCODE -ne 0) { Write-Error "autovec build failed"; exit 1 }
 
 # record the exact compiler + flags for the report
