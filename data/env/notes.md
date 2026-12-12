@@ -2,9 +2,9 @@
 
 - Laptop plugged in during all runs: yes (battery status 2 = on AC in environment.txt)
 - Power plan: HP Recommended (min processor state 5%, max 100%)
-- Other programs closed (browser, OneDrive sync, games): <<yes/no>>
-- Windows Defender real-time protection: <<on/off>>
-- Did the laptop get hot / fan loud during the runs: <<...>>
+- Other programs closed (browser, OneDrive sync, games): chrome
+- Windows Defender real-time protection: off
+- Did the laptop get hot / fan loud during the runs: fan ran loud 
 - Free disk space before the runs: about 9.1 GB on C:
 
 ## Commands run, in order

@@ -18,7 +18,9 @@ the PowerShell environment script, the repository layout, and a draft of this re
   the build-flags string passed with `-D`; (2) GCC 15's static runtime libraries would not link with `-static -pthread`
   (undefined `__intrinsic_setjmpex` / `__ms_vsnprintf`). The build script now tries a fully static link first and
   falls back to static libstdc++/libgcc with the pthread DLL next to the .exe, which is what my build used (`data/env/build.txt`).
-- `<<hand checks you did from docs/STUDENT_CHECKLIST.md, e.g. recomputed GFLOP/s for one row, watched Task Manager>>`
+- recomputed the dense_simd GFLOP/s at 512³ from its time: 2 × 512³ ÷ 9.3 ms = 28.9 GFLOP/s, which matches the table. 
+- I also watched Resource Monitor during a 2-thread run and saw 2 of the 4 logical processors, one per core, at about 100%. 
+- With 1 thread, only one was busy. That run gave ___ GFLOP/s, compared with 44.1 in the table.
 - I read each results section, checked the numbers against `data/processed/tables.md`, and corrected the wording where it did not match what I understood or what the data showed.
 
 **Pitfalls found while the code was being developed (verified, not just claimed):**
