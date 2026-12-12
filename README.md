@@ -10,13 +10,16 @@ Everything is scripted: `src/spmm_bench.cpp` is the benchmark (all kernels are m
 
 ## What I actually ran (my results)
 
-> Fill in after the runs (same style as Project 3).
-
-- **Machine:** `<<HP Laptop 17z-cp000, AMD Athlon Gold 3150U (2 cores / 4 threads), ~10 GB RAM, Windows 11>>`. Details in `data/env/`.
-- **Compiler:** `<<CLion bundled MinGW g++ version>>`, flags in `data/env/build.txt`.
-- **Profile:** `quick` (3 repetitions per point, median reported).
+- **Machine:** HP Laptop 17z-cp000, AMD Athlon Gold 3150U (2 cores / 4 threads, up to 3.3 GHz), 10 GB RAM,
+  Windows 11 Home build 22631, on AC power, "HP Recommended" power plan. Details in `data/env/`.
+- **Compiler:** CLion 2026.2.3 bundled MinGW g++ 15.2.0. The fully static link failed with this compiler, so
+  `build.ps1` used its second variant (`-static-libgcc -static-libstdc++`, `libwinpthread-1.dll` copied into `build\`);
+  exact flags in `data/env/build.txt`.
+- **Self-test:** 29,370 checks, PASSED (`data/raw/selftest.txt`). All 283 measured configurations matched the reference.
+- **Profile:** `quick` (3 repetitions per point, median reported); all 12 stages, about 1.5 minutes of measurement.
 - **Commands (PowerShell, in the repo folder):**
   ```powershell
+  pip install -r requirements.txt
   powershell -ExecutionPolicy Bypass -File scripts\build.ps1
   powershell -ExecutionPolicy Bypass -File scripts\capture_env.ps1
   build\spmm_bench.exe --test
@@ -24,7 +27,9 @@ Everything is scripted: `src/spmm_bench.cpp` is the benchmark (all kernels are m
   python -X utf8 scripts\parse_results.py
   python -X utf8 scripts\analyze_plots.py
   ```
-- **Environment:** `<<plugged in, power plan, other programs closed>>`
+- **Headline results:** CSR beats my dense GEMM up to about 43-50% density (about 21% against a dense kernel at the
+  measured machine peak); converting to CSR pays off after one use up to 30% density; SIMD speeds up dense 6.4× but
+  CSR only 2.0-2.4×; SMT siblings add nothing for dense. See `REPORT.md`.
 
 ## One-time setup (Windows)
 
