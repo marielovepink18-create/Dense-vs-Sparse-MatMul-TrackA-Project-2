@@ -2,7 +2,7 @@
 // ECSE 4320/6320 Track A, Project 2.
 //
 // One self-contained C++17 file. Build (see scripts/build.ps1 or CMakeLists.txt):
-//   g++ -std=c++17 -O2 -fno-tree-vectorize -mavx2 -mfma -static -pthread src/spmm_bench.cpp -o build/spmm_bench.exe
+//   g++ -std=c++17 -O3 -fno-tree-vectorize -mavx2 -mfma src/spmm_bench.cpp -o build/spmm_bench.exe
 // "-fno-tree-vectorize" keeps the *scalar* kernels scalar; the SIMD kernels use explicit AVX2/FMA intrinsics.
 // On MinGW also add  -Wa,-muse-unaligned-vector-move  (works around MinGW's 16-byte stack alignment with AVX).
 //

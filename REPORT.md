@@ -36,7 +36,7 @@ the PowerShell environment script, the repository layout, and the skeleton of th
 | Machine | `<<model, CPU, cores/threads, max clock, RAM>>` |
 | Caches | `<<L1d / L2 per core, L3 shared>>` (from `data/env/environment.txt`) |
 | OS | `<<Windows 11 build>>` |
-| Compiler / flags | `<<MinGW g++ version>>`; `-O3 -fno-tree-vectorize -mavx2 -mfma -static` (+ `-Wa,-muse-unaligned-vector-move`); auto-vec binary `-O3` |
+| Compiler / flags | `<<MinGW g++ version>>`; `-O3 -fno-tree-vectorize -mavx2 -mfma -Wa,-muse-unaligned-vector-move` + link variant `<<from data/env/build.txt>>`; auto-vec binary `-O3` |
 | Data type | 32-bit float, row-major A, B, C (B column-major only in the layout test) |
 | SMT / pinning | `<<2 cores / 4 threads>>`; threads pinned with `SetThreadAffinityMask`, one per physical core first ("spread"); core map from `--info` |
 | Frequency policy | Windows power plan `<<name>>` (no Linux-style governor); laptop plugged in |
