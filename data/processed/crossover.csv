@@ -1,0 +1,7 @@
+size,sparse,dense,dense_ms,crossover_density,crossover_incl_conversion,crossover_value
+512,csr_scalar (1T),dense_scalar (1T),65.1788,> 50.3% (faster at every tested density),> 50.3% (faster at every tested density),
+512,csr_simd (1T),dense_simd (1T),9.315867,> 50.3% (faster at every tested density),48.2%,
+512,csr_simd (2T),dense_simd (2T),5.6446559999999995,> 50.3% (faster at every tested density),42.8%,
+1024,csr_scalar (1T),dense_scalar (1T),545.3149000000001,> 50.1% (faster at every tested density),> 50.1% (faster at every tested density),
+1024,csr_simd (1T),dense_simd (1T),86.1361,42.6%,39.9%,0.42591664564196063
+1024,csr_simd (2T),dense_simd (2T),51.6131,> 50.1% (faster at every tested density),45.5%,

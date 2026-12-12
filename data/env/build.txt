@@ -1,0 +1,4 @@
+﻿compiler_path: C:\Program Files\JetBrains\CLion 2026.2.3\bin\mingw\bin\g++.exe
+compiler: g++.exe (GCC) 15.2.0
+flags_main: -O3 -fno-tree-vectorize -std=c++17 -mavx2 -mfma -Wa,-muse-unaligned-vector-move -Wall -static-libgcc -static-libstdc++
+flags_autovec: -O3 -std=c++17 -mavx2 -mfma -Wa,-muse-unaligned-vector-move -Wall -static-libgcc -static-libstdc++
